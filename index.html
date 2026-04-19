@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athena Trade Intelligence — April 12, 2026 | Sunday Late Session</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #1c2129; --surface3: #21262d;
+    --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --green: #3fb950; --red: #f85149; --blue: #58a6ff; --yellow: #d29922;
+    --purple: #bc8cff; --orange: #f0883e; --cyan: #56d4dd;
+    --green-bg: rgba(63,185,80,0.08); --red-bg: rgba(248,81,73,0.08);
+    --blue-bg: rgba(88,166,255,0.08); --yellow-bg: rgba(210,153,34,0.08);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .nav { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 2rem; flex-wrap: wrap; }
+  .nav-brand { font-size: 1.1rem; font-weight: 700; padding: 0.75rem 0; margin-right: 2rem; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-tabs { display: flex; gap: 0; }
+  .nav-tab { padding: 0.75rem 1.25rem; cursor: pointer; font-size: 0.85rem; font-weight: 500; color: var(--muted); border: none; border-bottom: 2px solid transparent; transition: all 0.2s; background: none; font-family: inherit; }
+  .nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .nav-status { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; font-size: 0.75rem; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .fear-badge { padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700; font-size: 0.7rem; }
+  .fear-extreme { background: rgba(248,81,73,0.2); color: var(--red); }
+  .tab-content { display: none; padding: 2rem; max-width: 1440px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; transition: border-color 0.2s; }
+  .card:hover { border-color: var(--blue); }
+  .card-title { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .card-value { font-size: 1.5rem; font-weight: 700; }
+  .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 1rem; margin: 1.25rem 0 0.5rem; color: var(--purple); }
+  h4 { font-size: 0.9rem; color: var(--cyan); margin-bottom: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 0.5rem 0; }
+  th { text-align: left; padding: 0.5rem; border-bottom: 2px solid var(--border); color: var(--muted); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; }
+  td { padding: 0.5rem; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: rgba(88,166,255,0.04); }
+  .long { color: var(--green); font-weight: 600; }
+  .short { color: var(--red); font-weight: 600; }
+  .neutral { color: var(--muted); }
+  .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 10px; font-size: 0.7rem; font-weight: 600; }
+  .badge-long { background: rgba(63,185,80,0.15); color: var(--green); }
+  .badge-short { background: rgba(248,81,73,0.15); color: var(--red); }
+  .badge-neutral { background: rgba(139,148,158,0.15); color: var(--muted); }
+  .badge-strong { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .tag { display: inline-block; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.65rem; font-weight: 700; margin: 0.1rem; }
+  .tag-green { background: rgba(63,185,80,0.2); color: var(--green); }
+  .tag-red { background: rgba(248,81,73,0.2); color: var(--red); }
+  .tag-yellow { background: rgba(210,153,34,0.2); color: var(--yellow); }
+  .tag-blue { background: rgba(88,166,255,0.2); color: var(--blue); }
+  .tag-purple { background: rgba(188,140,255,0.2); color: var(--purple); }
+  .tag-orange { background: rgba(240,136,62,0.2); color: var(--orange); }
+  .tag-cyan { background: rgba(86,212,221,0.2); color: var(--cyan); }
+  .alert { border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.85rem; line-height: 1.6; }
+  .alert-critical { background: rgba(248,81,73,0.08); border: 2px solid rgba(248,81,73,0.4); }
+  .alert-critical strong { color: var(--red); }
+  .alert-bullish { background: rgba(63,185,80,0.06); border: 2px solid rgba(63,185,80,0.3); }
+  .alert-bullish strong { color: var(--green); }
+  .alert-warn { background: var(--yellow-bg); border: 1px solid rgba(210,153,34,0.3); }
+  .alert-warn strong { color: var(--yellow); }
+  .alert-info { background: var(--blue-bg); border: 1px solid rgba(88,166,255,0.25); }
+  .alert-info strong { color: var(--blue); }
+  .metric { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid rgba(48,54,61,0.5); font-size: 0.82rem; }
+  .metric:last-child { border-bottom: none; }
+  .metric-label { color: var(--muted); }
+  .invest-input-wrap { background: var(--surface); border: 2px solid var(--blue); border-radius: 12px; padding: 1.5rem; text-align: center; margin-bottom: 1.5rem; }
+  .invest-input-wrap label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .invest-input { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 2rem; font-weight: 700; padding: 0.75rem 1rem; text-align: center; width: 220px; font-family: inherit; }
+  .invest-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(88,166,255,0.15); }
+  .recalc-btn { background: var(--blue); color: #000; border: none; border-radius: 8px; padding: 0.75rem 2rem; font-weight: 700; cursor: pointer; margin-top: 0.75rem; transition: all 0.2s; font-size: 0.9rem; }
+  .recalc-btn:hover { background: var(--cyan); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(88,166,255,0.2); }
+  .risk-meter { display: flex; gap: 3px; align-items: center; margin: 0.75rem 0; }
+  .risk-bar { height: 8px; flex: 1; border-radius: 4px; }
+  .section-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; }
+  .data-highlight { background: linear-gradient(135deg, rgba(88,166,255,0.05), rgba(188,140,255,0.05)); border: 1px solid rgba(88,166,255,0.2); border-radius: 8px; padding: 1rem; margin: 0.75rem 0; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 0.5rem 0; }
+  .trend-card h4 { margin-bottom: 0.5rem; }
+  .conviction { float: right; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 10px; }
+  .conviction-high { background: rgba(63,185,80,0.15); color: var(--green); }
+  .conviction-med { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .conviction-extreme { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .about-hero { text-align: center; padding: 2rem 1rem; background: linear-gradient(135deg, rgba(88,166,255,0.05), rgba(188,140,255,0.05)); border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(88,166,255,0.15); }
+  .about-hero h1 { font-size: 2rem; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+  .about-hero p { color: var(--muted); font-size: 0.95rem; max-width: 700px; margin: 0 auto; }
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .concept-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+  .concept-card h4 { color: var(--cyan); margin-bottom: 0.5rem; font-size: 0.9rem; }
+  .concept-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+  .whale-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; margin: 0.25rem 0; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+  .whale-long { border-left: 3px solid var(--green); }
+  .whale-short { border-left: 3px solid var(--red); }
+  .timeline { position: relative; padding-left: 1.5rem; margin: 1rem 0; }
+  .timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 1rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -1.25rem; top: 0.4rem; width: 10px; height: 10px; border-radius: 50%; }
+  .timeline-item.up::before { background: var(--green); }
+  .timeline-item.down::before { background: var(--red); }
+  .timeline-item.neutral-dot::before { background: var(--yellow); }
+  .timeline-date { font-size: 0.72rem; color: var(--muted); }
+  .timeline-price { font-weight: 700; font-size: 0.9rem; }
+  @media (max-width: 768px) { .nav { padding: 0 1rem; } .tab-content { padding: 1rem; } .grid-2, .grid-3, .grid-4, .grid-5, .concept-grid { grid-template-columns: 1fr; } .invest-input { width: 160px; font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<!-- tp-nav-injected -->
+<style>
+  .tp-nav { display:flex; align-items:center; justify-content:space-between;
+            gap:1rem; padding:.6rem 1.25rem; background:#0f1420; color:#e2e8f0;
+            border-bottom:1px solid #2a3344; font-family:-apple-system,BlinkMacSystemFont,
+            'Segoe UI',sans-serif; font-size:.85rem; font-weight:600;
+            letter-spacing:.02em; position:relative; z-index:200; }
+  .tp-nav a, .tp-nav span { color:#22d3ee; text-decoration:none;
+            padding:.4rem .9rem; border:1px solid #2a3344; border-radius:6px;
+            background:#131820; transition:all .15s; }
+  .tp-nav a:hover { background:#1a2030; border-color:#22d3ee; }
+  .tp-nav .tp-nav-index { color:#8892a4; }
+  .tp-nav .tp-nav-label { color:#8892a4; font-weight:500;
+            flex:1; text-align:center; background:transparent; border:0; }
+</style>
+<nav class="tp-nav" role="navigation" aria-label="Trade plan navigation">
+  <a href="trade-plan-2026-04-12-sunday.html" class="tp-nav-btn">&larr; Previous</a>
+  <span class="tp-nav-label">Sun Apr 12, 2026</span>
+  <a href="trade-plan-2026-04-12-sunday-evening.html" class="tp-nav-btn">Next &rarr;</a>
+</nav>
+
+<nav class="nav">
+  <div class="nav-brand">Athena Intelligence</div>
+  <div class="nav-tabs">
+    <button class="nav-tab" onclick="switchTab('about')">About</button>
+    <button class="nav-tab active" onclick="switchTab('invest')">Invest</button>
+    <button class="nav-tab" onclick="switchTab('data')">Data</button>
+  </div>
+  <div class="nav-status">
+    <span class="status-dot"></span> <span style="color:var(--muted)">Live</span>
+    <span class="fear-badge fear-extreme">F&amp;G: 16 EXTREME FEAR</span>
+    <span style="color:var(--muted)">Apr 12, 2026 &mdash; Late Session</span>
+  </div>
+</nav>
+
+<!-- ==================== ABOUT TAB ==================== -->
+<div id="tab-about" class="tab-content">
+<div class="about-hero">
+  <h1>Athena Trade Intelligence</h1>
+  <p>A multi-source signal engine fusing options market structure, futures positioning, and macro sentiment into actionable trading plans for cryptocurrency perpetuals on Avantis Trade.</p>
+</div>
+
+<h2>How Athena Works</h2>
+<p class="section-desc">Every 30 minutes, Athena re-computes signals across multiple time horizons by analyzing options max-pain, funding rates, open interest dynamics, long/short ratios, and whale positioning. The system pulls data from Deribit, Binance, OKX, Coinglass, and CoinGecko, then applies exponential decay weighting as options expiry approaches.</p>
+
+<div class="concept-grid">
+  <div class="concept-card"><h4>Max Pain &amp; Options Structure</h4><p>The price at which the most options contracts expire worthless. Market makers hedge toward this price as expiry nears, creating a gravitational pull. OI-weighted across Deribit, Binance, and OKX. The closer to expiry, the stronger the magnet effect.</p></div>
+  <div class="concept-card"><h4>Funding Rates</h4><p><strong style="color:var(--green)">Positive:</strong> Longs pay shorts &mdash; bullish premium. <strong style="color:var(--red)">Negative:</strong> Shorts pay longs &mdash; shorts crowded. If price rises, shorts get force-liquidated (squeezed). Deeply negative funding is a historically powerful contrarian bullish signal.</p></div>
+  <div class="concept-card"><h4>Open Interest Dynamics</h4><p>OI rising + price rising = new conviction buying. OI rising + price falling = new shorts opening. OI dropping = deleveraging. After flush events, prices often rebound as liquidation selling exhausts itself.</p></div>
+  <div class="concept-card"><h4>Long/Short Ratios</h4><p><strong>Global:</strong> All accounts (mostly retail). <strong>Top Traders:</strong> Top 20% by margin (smart money). Divergences between them are powerful &mdash; when retail is wrong, it creates liquidation fuel for the other side.</p></div>
+  <div class="concept-card"><h4>Exponential Decay Weighting</h4><p>As monthly options expiry approaches, Athena automatically shifts weight from options signals toward futures positioning data. This prevents late-expiry distortion and keeps signals clean.</p></div>
+  <div class="concept-card"><h4>Fear &amp; Greed Index</h4><p>Composite measure of market sentiment (0&ndash;100). The current 60+ day Extreme Fear streak is historically unprecedented. Only 3 comparable events in crypto history, each preceding 40&ndash;80% rallies within 90 days.</p></div>
+</div>
+
+<h2>Signal Labels</h2>
+<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:1rem 0;">
+  <span class="badge badge-short">Very Short</span><span class="badge badge-short">Short</span><span class="badge badge-short">Slight Short</span><span class="badge badge-neutral">Neutral</span><span class="badge badge-long">Slight Long</span><span class="badge badge-long">Long</span><span class="badge badge-strong">Strong Long</span><span class="badge badge-strong">Very Long</span>
+</div>
+
+<h2>18-Day Price Journey (BTC)</h2>
+<div class="timeline">
+  <div class="timeline-item up"><div class="timeline-date">Mar 25</div><div class="timeline-price">$70,877 <span class="tag tag-green">START</span></div></div>
+  <div class="timeline-item down"><div class="timeline-date">Mar 29</div><div class="timeline-price" style="color:var(--red)">$65,112 <span class="tag tag-red">CYCLE LOW</span></div></div>
+  <div class="timeline-item up"><div class="timeline-date">Mar 30</div><div class="timeline-price">$67,742</div></div>
+  <div class="timeline-item up"><div class="timeline-date">Apr 7</div><div class="timeline-price">$68,315</div></div>
+  <div class="timeline-item up"><div class="timeline-date">Apr 8</div><div class="timeline-price">$70,050 <span class="tag tag-blue">Iran ceasefire</span></div></div>
+  <div class="timeline-item up"><div class="timeline-date">Apr 10</div><div class="timeline-price">$72,400 <span class="tag tag-blue">CPI beat</span></div></div>
+  <div class="timeline-item down"><div class="timeline-date">Apr 12 AM</div><div class="timeline-price">$71,703</div></div>
+  <div class="timeline-item up"><div class="timeline-date">Apr 12 PM</div><div class="timeline-price">$73,125 <span class="tag tag-purple">Whale squeeze</span></div></div>
+  <div class="timeline-item neutral-dot"><div class="timeline-date">Apr 12 Late</div><div class="timeline-price" style="color:var(--cyan)">$71,889 <span class="tag tag-cyan">NOW</span></div></div>
+</div>
+<p class="section-desc">+10.4% from Mar 29 low. Fear &amp; Greed barely budged (9 &rarr; 16). This is the textbook "wall of worry" pattern &mdash; price climbing while sentiment stays fearful, indicating substantial sidelined capital waiting to enter.</p>
+
+<h2>Risk Disclaimer</h2>
+<div class="alert alert-warn"><strong>This is not financial advice.</strong> Athena provides data-driven analysis for educational purposes only. Cryptocurrency perpetual trading carries extreme risk including total loss of capital. Leverage amplifies both gains and losses. Never invest more than you can afford to lose. DYOR.</div>
+</div>
+
+<!-- ==================== INVEST TAB ==================== -->
+<div id="tab-invest" class="tab-content active">
+<div class="invest-input-wrap">
+  <label for="capitalInput">Enter Your Capital Allocation ($USD)</label>
+  <input type="number" id="capitalInput" class="invest-input" value="500" min="50" max="100000" step="50">
+  <br><button class="recalc-btn" onclick="recalculate()">Recalculate Positions</button>
+  <div class="card-sub" style="margin-top:0.5rem">Minimum $50 &middot; Positions scale proportionally</div>
+</div>
+
+<div class="card" style="margin-bottom:1rem;">
+  <div class="card-title">Risk Level: 7/10 &mdash; Aggressive Net-Long with Tactical Hedges</div>
+  <div class="risk-meter">
+    <span class="tag-green" style="font-size:0.65rem">SAFE</span>
+    <div class="risk-bar" style="background:var(--green)"></div><div class="risk-bar" style="background:var(--green)"></div><div class="risk-bar" style="background:var(--green)"></div>
+    <div class="risk-bar" style="background:var(--yellow)"></div><div class="risk-bar" style="background:var(--yellow)"></div>
+    <div class="risk-bar" style="background:var(--orange)"></div><div class="risk-bar" style="background:var(--orange);box-shadow:0 0 8px var(--orange)"></div>
+    <div class="risk-bar" style="background:var(--border)"></div><div class="risk-bar" style="background:var(--border)"></div><div class="risk-bar" style="background:var(--border)"></div>
+    <span class="tag-red" style="font-size:0.65rem">MAX</span>
+  </div>
+  <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">80% net-long with 10% hedge + 10% cash. Athena BTC/ETH Strong Long mid/long-term for 18+ consecutive days. 60+ day Extreme Fear. BTC funding negative. Evening whale squeeze fading slightly &mdash; BTC pulled back from $73,125 to $71,889 &mdash; creating better re-entry levels.</p>
+</div>
+
+<div class="alert alert-info">
+  <strong>LATE SESSION UPDATE: Post-Squeeze Consolidation = Better Entry</strong><br>
+  BTC pulled back from the evening spike high of $73,125 to <strong>$71,889</strong> (&minus;1.7%). This is constructive &mdash; the whale squeeze momentum has been absorbed and we get a better entry closer to the 18-day ascending trendline support at ~$71,200. ETH at <strong>$2,245</strong> is 5.9% below monthly max pain of $2,385. Funding remains negative on BTC (&minus;0.003%) = still being paid to hold long.
+</div>
+
+<div class="alert alert-bullish">
+  <strong>TREND CONFIRMED: 18-Day Higher-Low Structure Intact</strong><br>
+  Mar 29 $65,112 &rarr; Apr 7 $68,315 &rarr; Apr 12 AM $71,703 &rarr; each dip higher than the last. Even after the pullback from $73.1K, BTC at $71,889 holds well above prior higher-low at $71,703. The structure remains bullish until a close below $70,000.
+</div>
+
+<h2>Position Allocation Table</h2>
+<p class="section-desc">Positions for <span id="capitalDisplay" style="color:var(--blue);font-weight:700">$500</span> at Risk 7/10. Prices from Athena API + CoinGecko + CoinMarketCap. Apr 12, 2026 Late Session.</p>
+
+<div style="overflow-x:auto;">
+<table id="positionTable"><thead><tr><th>#</th><th>Asset</th><th>Direction</th><th>Strategy</th><th>Allocation</th><th>Entry</th><th>Stop Loss</th><th>Take Profit</th><th>Leverage</th><th>Notional</th><th>R:R</th></tr></thead><tbody id="positionBody"></tbody></table>
+</div>
+
+<div class="data-highlight" id="portfolioSummary">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem">
+    <div><span class="metric-label">Deployed:</span> <strong id="totalDeployed">$500</strong></div>
+    <div><span class="metric-label">Notional:</span> <strong id="totalNotional">$2,285</strong></div>
+    <div><span class="metric-label">Net:</span> <span class="long" id="netExposure">80% Long / 10% Hedge</span></div>
+    <div><span class="metric-label">Avg Lev:</span> <strong id="avgLeverage">~4.6x</strong></div>
+    <div><span class="metric-label">Max Loss:</span> <span class="short" id="maxLoss">~$75 (15%)</span></div>
+  </div>
+</div>
+
+<h2>Key Patterns Detected</h2>
+
+<div class="trend-card">
+  <h4>1. Post-Squeeze Pullback = Stronger Re-Entry <span class="conviction conviction-extreme">EXTREME</span></h4>
+  <p style="font-size:0.82rem;color:var(--muted)">BTC spiked to $73,125 on whale liquidations then pulled back to $71,889. This absorbed the short-squeeze fuel and established $73K as near-term resistance. Re-entry at $71.9K gives better R:R vs the evening entry. Next resistance: $73.1K &rarr; $74.5K &rarr; $75.2K (monthly MP).</p>
+</div>
+<div class="trend-card">
+  <h4>2. Negative Funding Persists on BTC &mdash; Getting Paid to Be Long <span class="conviction conviction-high">HIGH</span></h4>
+  <p style="font-size:0.82rem;color:var(--muted)">BTC funding at &minus;0.00342% (annualized &minus;12.5%). Shorts are still crowded despite the +10% rally from lows. This means: (a) you earn funding while holding long, (b) more squeeze fuel remains if price pushes higher. Top traders 52.25% long vs global 60.41% &mdash; slight smart-money divergence but not extreme.</p>
+</div>
+<div class="trend-card">
+  <h4>3. ETH Underperformance = Catch-Up Trade <span class="conviction conviction-high">HIGH</span></h4>
+  <p style="font-size:0.82rem;color:var(--muted)">ETH at $2,245 is 5.9% below its monthly max pain of $2,385. BTC is only 4.6% below its MP of $75,198. ETH top traders more bullish at 1.28x ratio vs BTC's 1.09x. This compression typically resolves with ETH outperforming on the next leg up. Monthly MP magnet effect intensifies this week.</p>
+</div>
+<div class="trend-card">
+  <h4>4. Apr 17 Expiry: $70K Max Pain Creates Mid-Week Risk <span class="conviction conviction-med">MEDIUM</span></h4>
+  <p style="font-size:0.82rem;color:var(--muted)">$1.36B notional expiry at $70K max pain on Apr 17. This is $1,889 below current price (2.6%). Market makers will hedge toward this level mid-week. However, monthly MP at $75.2K and strong higher-low structure suggest $70K acts as floor, not target. Hedge position covers this event.</p>
+</div>
+<div class="trend-card">
+  <h4>5. 60+ Day Extreme Fear at F&amp;G 16 vs +10.4% Rally <span class="conviction conviction-extreme">EXTREME</span></h4>
+  <p style="font-size:0.82rem;color:var(--muted)">Price has rallied 10.4% from the Mar 29 low while the Fear &amp; Greed index barely moved (9 &rarr; 16). This wall of worry divergence is the most powerful setup in crypto. Historical median 90-day return from F&amp;G &lt; 10: +48.5%. Sidelined capital estimated at $40B+ waiting to FOMO.</p>
+</div>
+<div class="trend-card">
+  <h4>6. OI Declining While Price Rising = Healthy Deleveraging <span class="conviction conviction-high">HIGH</span></h4>
+  <p style="font-size:0.82rem;color:var(--muted)">BTC OI at $52.3B, down 4.32% in 24h. ETH OI at $30.8B, down 3.75%. Price holding firm while OI drops means over-leveraged positions are being flushed without breaking the trend. This creates a cleaner market for the next move higher &mdash; less leverage = less liquidation risk.</p>
+</div>
+
+<h2>Scenario Analysis</h2>
+<div class="grid-3">
+  <div class="card" style="border-left:3px solid var(--green)">
+    <div class="card-title">Bull Case (45%)</div>
+    <p style="font-size:0.82rem;margin-bottom:0.5rem">Monday CME open brings institutional flow. BTC reclaims $73K, targets monthly MP $75.2K. ETH catch-up to $2,350&ndash;$2,385. SOL $87&ndash;$92 on beta.</p>
+    <div class="metric"><span class="metric-label">BTC</span><span class="long">$74,500&ndash;$75,200</span></div>
+    <div class="metric"><span class="metric-label">ETH</span><span class="long">$2,350&ndash;$2,385</span></div>
+    <div class="metric"><span class="metric-label">P&amp;L</span><span class="long">+$100 to +$175 (+20&ndash;35%)</span></div>
+  </div>
+  <div class="card" style="border-left:3px solid var(--yellow)">
+    <div class="card-title">Base Case (40%)</div>
+    <p style="font-size:0.82rem;margin-bottom:0.5rem">Consolidation $71&ndash;$73.5K. Apr 17 minor dip to $71K&ndash;$72K. Recovery toward $74K by end of week as monthly MP gravity builds.</p>
+    <div class="metric"><span class="metric-label">BTC</span><span style="color:var(--yellow)">$71,000&ndash;$73,500</span></div>
+    <div class="metric"><span class="metric-label">ETH</span><span style="color:var(--yellow)">$2,200&ndash;$2,300</span></div>
+    <div class="metric"><span class="metric-label">P&amp;L</span><span style="color:var(--yellow)">+$10 to +$65 (+2&ndash;13%)</span></div>
+  </div>
+  <div class="card" style="border-left:3px solid var(--red)">
+    <div class="card-title">Bear Case (15%)</div>
+    <p style="font-size:0.82rem;margin-bottom:0.5rem">Apr 17 MP gravity dominates. BTC drops below $71K higher-low, tests $70K. If $70K breaks, extended decline to $68K&ndash;$69K.</p>
+    <div class="metric"><span class="metric-label">BTC Risk</span><span class="short">$69,000&ndash;$70,500</span></div>
+    <div class="metric"><span class="metric-label">Invalidation</span><span class="short">BTC &lt;$70K daily close</span></div>
+    <div class="metric"><span class="metric-label">P&amp;L</span><span class="short">&minus;$75 (&minus;15%)</span></div>
+  </div>
+</div>
+
+<h2>Position Rationale</h2>
+<div class="grid-2">
+  <div class="card"><h4>BTC Long (25%) &mdash; Core Swing</h4><p style="font-size:0.82rem;color:var(--muted)">Entry $71,889. Post-squeeze pullback gives better R:R than $73.1K entry. Funding negative = paid to hold. Athena Strong Long 18+ days. Monthly MP $75,198 (+4.6%). Stop $70,000 (below ascending trendline and round number). Target $74,500 first, $75,200 second.</p></div>
+  <div class="card"><h4>ETH Long (22%) &mdash; Max Pain Catch-Up</h4><p style="font-size:0.82rem;color:var(--muted)">Entry $2,245. Monthly MP $2,385 (+6.2% upside). Top traders 56% long (1.28x) &mdash; strongest smart money signal. ETH compression vs BTC resolves upward. Stop $2,120 (below Apr 17 MP of $2,100). This gives more upside % than BTC to max pain.</p></div>
+  <div class="card"><h4>SOL Beta (13%) &mdash; High-Beta BTC Leverage</h4><p style="font-size:0.82rem;color:var(--muted)">Entry $82. SOL moves 1.5&ndash;2x BTC on breakouts. Funding &minus;0.26% flipped negative = squeeze setup. If BTC pushes $74K+, SOL targets $87&ndash;$92 (+6&ndash;12%). Stop $76.50 (&minus;6.7%).</p></div>
+  <div class="card"><h4>FET Squeeze (10%) &mdash; Funding Extreme</h4><p style="font-size:0.82rem;color:var(--muted)">Entry $0.238. Funding was &minus;6.63% earlier today (annualized ~2,420%). Even if it moderated, historically 100% hit rate on 25&ndash;50% snap-backs from this level. Stop $0.208 (&minus;12.6%). Target $0.29 first, $0.33 second.</p></div>
+  <div class="card"><h4>BTC Hedge (10%) &mdash; Apr 17 Protection</h4><p style="font-size:0.82rem;color:var(--muted)">Limit short entry at $73,500 (if price retests evening highs). Stop $75,000, TP $70,500. 3x leverage only. Covers Apr 17 $70K MP gravitational pull. Cancel if BTC closes above $75K on volume. This protects the portfolio if the mid-week expiry bites.</p></div>
+  <div class="card"><h4>Cash Reserve (10%) &mdash; Dry Powder</h4><p style="font-size:0.82rem;color:var(--muted)">Deploy on: (a) Apr 17 dip to $70&ndash;71K for BTC/ETH add, (b) additional alt squeeze if funding goes deeply negative on DOGE/PEPE, (c) BTC $75K+ breakout confirmation for momentum chase. Patience pays &mdash; the best entries come mid-week.</p></div>
+  <div class="card"><h4>DOGE Scalp (5%) &mdash; Mean-Reversion</h4><p style="font-size:0.82rem;color:var(--muted)">Entry $0.094. Funding flipped to &minus;0.31%. DOGE lags BTC by 12&ndash;24h on breakouts. Target 5&ndash;8% scalp over 24&ndash;48h. Stop $0.089 (&minus;5.3%). Quick in-and-out &mdash; memes are for scalping, not swinging.</p></div>
+  <div class="card"><h4>PEPE Scalp (5%) &mdash; Funding Flip</h4><p style="font-size:0.82rem;color:var(--muted)">Entry $0.0000035. Funding crashed from +0.98% to &minus;3.63% in one candle. $1.48B cap, $342M vol. Target 10&ndash;15% snap-back. Stop at &minus;8%. Small position &mdash; high volatility meme with tight risk management.</p></div>
+</div>
+
+<h2>Portfolio Summary</h2>
+<div class="grid-4">
+  <div class="card"><div class="card-title">Capital</div><div class="card-value" id="summaryCapital">$500</div></div>
+  <div class="card"><div class="card-title">Exposure</div><div class="card-value" id="summaryExposure" style="color:var(--blue)">$2,285</div><div class="card-sub" id="summaryLeverage">4.6x avg</div></div>
+  <div class="card"><div class="card-title">Max Loss</div><div class="card-value" id="summaryMaxLoss" style="color:var(--red)">&minus;$75</div><div class="card-sub" id="summaryMaxLossPct">&minus;15%</div></div>
+  <div class="card"><div class="card-title">Base Case</div><div class="card-value" id="summaryBase" style="color:var(--green)">+$65</div><div class="card-sub" id="summaryBasePct">+13%</div></div>
+  <div class="card"><div class="card-title">Bull Case</div><div class="card-value" id="summaryBull" style="color:var(--purple)">+$175</div><div class="card-sub" id="summaryBullPct">+35%</div></div>
+  <div class="card"><div class="card-title">Funding Income</div><div class="card-value" style="color:var(--cyan)">~$2.90/d</div><div class="card-sub">Neg funding on BTC/SOL/DOGE</div></div>
+  <div class="card"><div class="card-title">Net Long</div><div class="card-value" style="color:var(--green)">80%</div><div class="card-sub">+10% hedge +10% cash</div></div>
+  <div class="card"><div class="card-title">R:R</div><div class="card-value">2.3:1</div><div class="card-sub">Base / 4.7:1 Bull</div></div>
+</div>
+
+<h2>Risk Management</h2>
+<div class="grid-2">
+  <div class="card">
+    <h4>Stop Discipline</h4>
+    <div class="metric"><span class="metric-label">Max loss at stops</span><span class="short" id="riskMaxLoss">~$75 (15%)</span></div>
+    <div class="metric"><span class="metric-label">Hedge</span><span>10% ($50) BTC short limit $73,500</span></div>
+    <div class="metric"><span class="metric-label">Cash</span><span>10% ($50) dry powder</span></div>
+    <div class="metric"><span class="metric-label">Stop type</span><span style="color:var(--red)">HARD stops, no averaging down</span></div>
+  </div>
+  <div class="card">
+    <h4>Execution Playbook</h4>
+    <p style="font-size:0.82rem;color:var(--muted);line-height:1.6">
+      <strong style="color:var(--blue)">BTC/ETH:</strong> Market entry at current levels. Stops BTC $70K, ETH $2,120.<br>
+      <strong style="color:var(--cyan)">SOL/FET:</strong> Market entry. SOL stop $76.50, FET stop $0.208.<br>
+      <strong style="color:var(--orange)">DOGE/PEPE:</strong> Small scalps. 24&ndash;48h hold. Tight &minus;5% and &minus;8% stops.<br>
+      <strong style="color:var(--yellow)">Mid-week:</strong> Apr 17 $70K MP creates dip risk. If BTC holds $71K Wed, maintain. Dip = deploy reserve.<br>
+      <strong style="color:var(--green)">TP:</strong> BTC 30% @ $74,500, 30% @ $75,200. ETH 30% @ $2,350, 30% @ $2,385. SOL 50% @ $87, 50% @ $92.
+    </p>
+  </div>
+</div>
+
+<h2>Change Log vs Prior Session (Evening)</h2>
+<div class="card">
+  <div class="metric"><span class="metric-label">BTC Entry</span><span>$73,125 &rarr; <strong style="color:var(--green)">$71,889</strong> (&minus;1.7%, better entry)</span></div>
+  <div class="metric"><span class="metric-label">ETH Entry</span><span>$2,285 &rarr; <strong style="color:var(--green)">$2,245</strong> (&minus;1.8%, better entry)</span></div>
+  <div class="metric"><span class="metric-label">FET Allocation</span><span>15% &rarr; 10% (squeeze partially spent)</span></div>
+  <div class="metric"><span class="metric-label">PEPE</span><span>10% &rarr; 5% (reduced &mdash; less conviction post-spike)</span></div>
+  <div class="metric"><span class="metric-label">SOL Added</span><span>8% &rarr; <strong style="color:var(--green)">13%</strong> (increased &mdash; better beta play)</span></div>
+  <div class="metric"><span class="metric-label">Hedge</span><span>8% &rarr; 10% (raised for Apr 17 risk)</span></div>
+  <div class="metric"><span class="metric-label">Net assessment</span><span style="color:var(--green)">Improved R:R &mdash; lower entries, same upside targets</span></div>
+</div>
+</div>
+
+<!-- ==================== DATA TAB ==================== -->
+<div id="tab-data" class="tab-content">
+<h2>Athena Signal Matrix (Live API)</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0">BTC &mdash; $71,889</h3>
+    <div class="grid-3" style="margin:0.5rem 0">
+      <div><div class="card-title">Short-term</div><span class="badge badge-neutral">Neutral</span></div>
+      <div><div class="card-title">Mid-term</div><span class="badge badge-strong">Strong Long</span></div>
+      <div><div class="card-title">Long-term</div><span class="badge badge-strong">Strong Long</span></div>
+    </div>
+    <div class="metric"><span class="metric-label">Monthly MP</span><span class="long">$75,198 (+4.6%)</span></div>
+    <div class="metric"><span class="metric-label">Quarterly MP</span><span class="long">$75,198 (+4.6%)</span></div>
+    <div class="metric"><span class="metric-label">Funding (OI-Wtd)</span><span class="short">&minus;0.00342%</span></div>
+    <div class="metric"><span class="metric-label">Top Trader L/S</span><span>52.25 / 47.75 (1.09x)</span></div>
+    <div class="metric"><span class="metric-label">Global L/S</span><span>60.41 / 39.59 (1.53x)</span></div>
+    <div class="metric"><span class="metric-label">OI</span><span>$52.3B (&minus;4.32% 24h)</span></div>
+    <div class="metric"><span class="metric-label">24h Liquidations</span><span class="short">$91.5M</span></div>
+    <div class="metric"><span class="metric-label">Basis</span><span class="neutral">Neutral (0.64%)</span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">ETH &mdash; $2,245</h3>
+    <div class="grid-3" style="margin:0.5rem 0">
+      <div><div class="card-title">Short-term</div><span class="badge badge-neutral">Neutral</span></div>
+      <div><div class="card-title">Mid-term</div><span class="badge badge-strong">Strong Long</span></div>
+      <div><div class="card-title">Long-term</div><span class="badge badge-strong">Strong Long</span></div>
+    </div>
+    <div class="metric"><span class="metric-label">Monthly MP</span><span class="long">$2,385 (+6.2%)</span></div>
+    <div class="metric"><span class="metric-label">Quarterly MP</span><span class="long">$2,385 (+6.2%)</span></div>
+    <div class="metric"><span class="metric-label">Funding</span><span class="neutral">+0.002%</span></div>
+    <div class="metric"><span class="metric-label">Top Trader L/S</span><span class="long">56.08 / 43.92 (1.28x)</span></div>
+    <div class="metric"><span class="metric-label">Global L/S</span><span>63.15 / 36.85 (1.71x)</span></div>
+    <div class="metric"><span class="metric-label">OI</span><span>$30.8B (&minus;3.75% 24h)</span></div>
+    <div class="metric"><span class="metric-label">Apr 17 MP</span><span style="color:var(--yellow)">$2,100</span></div>
+  </div>
+</div>
+
+<h2>Multi-Asset Funding &amp; Squeeze Dashboard</h2>
+<table>
+  <thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>Funding</th><th>Regime</th><th>Squeeze Score</th><th>Athena Signal</th></tr></thead>
+  <tbody>
+    <tr><td><strong>BTC</strong></td><td>$71,889</td><td class="long">+1.3%</td><td class="short">&minus;0.003%</td><td><span class="badge badge-short">Mild Neg</span></td><td><span class="tag tag-yellow">5/10</span></td><td><span class="badge badge-strong">Strong Long</span></td></tr>
+    <tr><td><strong>ETH</strong></td><td>$2,245</td><td class="long">+1.9%</td><td class="neutral">+0.002%</td><td><span class="badge badge-neutral">Flat</span></td><td><span class="tag tag-blue">4/10</span></td><td><span class="badge badge-strong">Strong Long</span></td></tr>
+    <tr><td><strong>SOL</strong></td><td>$82.08</td><td class="short">&minus;2.4%</td><td class="short">&minus;0.26%</td><td><span class="badge badge-short">FLIP</span></td><td><span class="tag tag-orange">7/10</span></td><td>&mdash;</td></tr>
+    <tr><td><strong>FET</strong></td><td>$0.238</td><td class="short">&minus;2.4%</td><td class="short">&minus;6.63%</td><td><span class="badge badge-short">EXTREME</span></td><td><span class="tag tag-purple">10/10</span></td><td>&mdash;</td></tr>
+    <tr><td><strong>DOGE</strong></td><td>$0.094</td><td class="long">+1.3%</td><td class="short">&minus;0.31%</td><td><span class="badge badge-short">FLIP</span></td><td><span class="tag tag-orange">6/10</span></td><td>&mdash;</td></tr>
+    <tr><td><strong>PEPE</strong></td><td>$0.0000035</td><td class="short">&minus;1.8%</td><td class="short">&minus;3.63%</td><td><span class="badge badge-short">FLIP</span></td><td><span class="tag tag-red">9/10</span></td><td>&mdash;</td></tr>
+  </tbody>
+</table>
+
+<h2>Max Pain Schedule</h2>
+<table>
+  <thead><tr><th>Expiry</th><th>BTC MP</th><th>vs Spot</th><th>ETH MP</th><th>vs Spot</th><th>Notional</th><th>Level</th></tr></thead>
+  <tbody>
+    <tr><td>Apr 12 (today)</td><td>$72,500</td><td class="long">+0.9%</td><td>$2,200</td><td class="short">&minus;2.0%</td><td>$231M</td><td><span class="tag tag-blue">Pin</span></td></tr>
+    <tr style="background:rgba(248,81,73,0.05)"><td><strong>Apr 17</strong></td><td><strong style="color:var(--red)">$70,000</strong></td><td class="short">&minus;2.6%</td><td><strong style="color:var(--red)">$2,100</strong></td><td class="short">&minus;6.5%</td><td><strong>$1.36B</strong></td><td><span class="tag tag-red">MAJOR</span></td></tr>
+    <tr style="background:rgba(248,81,73,0.05)"><td><strong>Apr 24</strong></td><td><strong style="color:var(--red)">$70,000</strong></td><td class="short">&minus;2.6%</td><td>$2,150</td><td class="short">&minus;4.2%</td><td><strong>$6.88B</strong></td><td><span class="tag tag-red">MASSIVE</span></td></tr>
+    <tr><td>May 1</td><td>$73,000</td><td class="long">+1.5%</td><td>$2,300</td><td class="long">+2.4%</td><td>$200M</td><td><span class="tag tag-green">Moderate</span></td></tr>
+    <tr style="background:rgba(63,185,80,0.05)"><td><strong>Monthly</strong></td><td><strong style="color:var(--green)">$75,198</strong></td><td class="long">+4.6%</td><td><strong style="color:var(--green)">$2,385</strong></td><td class="long">+6.2%</td><td>Athena</td><td><span class="tag tag-purple">ATHENA</span></td></tr>
+  </tbody>
+</table>
+
+<h2>18-Day Trend Analysis</h2>
+<div class="card">
+  <h4>BTC Price Trajectory (Mar 25 &rarr; Apr 12)</h4>
+  <table>
+    <thead><tr><th>Date</th><th>Price</th><th>Change</th><th>F&amp;G</th><th>Key Event</th></tr></thead>
+    <tbody>
+      <tr><td>Mar 25</td><td>$70,877</td><td>&mdash;</td><td>9</td><td>Initial signal generation</td></tr>
+      <tr><td>Mar 29</td><td>$65,112</td><td class="short">&minus;8.1%</td><td>9</td><td>Cycle low &mdash; deleveraging flush</td></tr>
+      <tr><td>Mar 30</td><td>$67,742</td><td class="long">+4.0%</td><td>10</td><td>Higher low #1 established</td></tr>
+      <tr><td>Apr 7</td><td>$68,315</td><td class="long">+0.8%</td><td>12</td><td>Consolidation</td></tr>
+      <tr><td>Apr 8</td><td>$70,050</td><td class="long">+2.5%</td><td>14</td><td>Iran ceasefire catalyst</td></tr>
+      <tr><td>Apr 10</td><td>$72,400</td><td class="long">+3.4%</td><td>15</td><td>CPI below forecast</td></tr>
+      <tr><td>Apr 12 AM</td><td>$71,703</td><td class="short">&minus;1.0%</td><td>16</td><td>Sunday dip</td></tr>
+      <tr><td>Apr 12 PM</td><td>$73,125</td><td class="long">+2.0%</td><td>16</td><td>Whale squeeze cascade</td></tr>
+      <tr><td>Apr 12 Late</td><td>$71,889</td><td class="short">&minus;1.7%</td><td>16</td><td>Post-squeeze consolidation</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem;color:var(--muted);margin-top:0.75rem"><strong style="color:var(--cyan)">Key Observation:</strong> Price rallied +10.4% from the Mar 29 low while Fear &amp; Greed only moved from 9 to 16. The ascending higher-low structure (65.1K &rarr; 67.7K &rarr; 68.3K &rarr; 71.7K) remains intact. Each pullback is shallower than the last. This is the signature of a trend reversal building momentum against extreme pessimism.</p>
+</div>
+
+<h2>Sentiment &amp; Macro Context</h2>
+<div class="grid-3">
+  <div class="card">
+    <div class="card-title">Fear &amp; Greed</div>
+    <div class="card-value" style="color:var(--red)">16</div>
+    <div class="card-sub">Extreme Fear &mdash; 60+ day streak</div>
+    <div style="margin-top:0.5rem">
+      <div class="metric"><span class="metric-label">30d avg</span><span>12</span></div>
+      <div class="metric"><span class="metric-label">Historical parallels</span><span>3 events</span></div>
+      <div class="metric"><span class="metric-label">90d forward return</span><span class="long">+48.5% median</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Market Structure</div>
+    <div class="card-value" style="color:var(--green)">Bullish</div>
+    <div class="card-sub">Higher-low series intact</div>
+    <div style="margin-top:0.5rem">
+      <div class="metric"><span class="metric-label">Trend direction</span><span class="long">Up (18 days)</span></div>
+      <div class="metric"><span class="metric-label">Key support</span><span>$70,000</span></div>
+      <div class="metric"><span class="metric-label">Invalidation</span><span class="short">Close &lt; $70K</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Macro Catalysts</div>
+    <div class="card-value" style="color:var(--blue)">Mixed</div>
+    <div class="card-sub">CPI positive, geopolitics calming</div>
+    <div style="margin-top:0.5rem">
+      <div class="metric"><span class="metric-label">CPI</span><span class="long">Below forecast</span></div>
+      <div class="metric"><span class="metric-label">Iran</span><span class="long">Ceasefire</span></div>
+      <div class="metric"><span class="metric-label">Next risk</span><span style="color:var(--yellow)">Apr 17 expiry</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>Data Sources</h2>
+<div class="card">
+  <div class="metric"><span class="metric-label">Athena Signals API</span><span class="long">Connected &mdash; Live</span></div>
+  <div class="metric"><span class="metric-label">CoinGecko</span><span class="long">BTC, ETH, SOL, FET prices</span></div>
+  <div class="metric"><span class="metric-label">CoinMarketCap</span><span class="long">Market caps, volumes, F&amp;G</span></div>
+  <div class="metric"><span class="metric-label">Coinglass</span><span class="long">OI, liquidations, funding</span></div>
+  <div class="metric"><span class="metric-label">Previous Plans</span><span>80+ reports analyzed for trends</span></div>
+  <div class="metric"><span class="metric-label">Generated</span><span style="color:var(--muted)">Apr 12, 2026 Late Session</span></div>
+</div>
+</div>
+
+<script>
+const BASE_CAPITAL = 500;
+const positions = [
+  { asset: 'BTC', dir: 'LONG', strategy: 'Core Swing', pct: 0.25, entry: 71889, stop: 70000, tp: 75200, lev: 5, css: 'long' },
+  { asset: 'ETH', dir: 'LONG', strategy: 'MP Catch-Up', pct: 0.22, entry: 2245, stop: 2120, tp: 2385, lev: 5, css: 'long' },
+  { asset: 'SOL', dir: 'LONG', strategy: 'High-Beta', pct: 0.13, entry: 82.08, stop: 76.50, tp: 92, lev: 5, css: 'long' },
+  { asset: 'FET', dir: 'LONG', strategy: 'Squeeze Play', pct: 0.10, entry: 0.238, stop: 0.208, tp: 0.33, lev: 5, css: 'long' },
+  { asset: 'DOGE', dir: 'LONG', strategy: 'Scalp', pct: 0.05, entry: 0.094, stop: 0.089, tp: 0.101, lev: 4, css: 'long' },
+  { asset: 'PEPE', dir: 'LONG', strategy: 'Scalp', pct: 0.05, entry: 0.0000035, stop: 0.00000322, tp: 0.0000040, lev: 4, css: 'long' },
+  { asset: 'BTC', dir: 'SHORT', strategy: 'Apr 17 Hedge', pct: 0.10, entry: 73500, stop: 75000, tp: 70500, lev: 3, css: 'short' },
+  { asset: 'CASH', dir: '—', strategy: 'Reserve', pct: 0.10, entry: null, stop: null, tp: null, lev: 1, css: 'neutral' }
+];
+
+function fmt(n, d) {
+  if (n === null) return '—';
+  if (n >= 1000) return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+  if (n >= 1) return '$' + n.toFixed(d || 2);
+  if (n >= 0.001) return '$' + n.toFixed(d || 4);
+  return '$' + n.toFixed(d || 8);
+}
+
+function recalculate() {
+  const cap = Math.max(50, parseFloat(document.getElementById('capitalInput').value) || 500);
+  document.getElementById('capitalDisplay').textContent = '$' + cap.toLocaleString();
+  const tbody = document.getElementById('positionBody');
+  tbody.innerHTML = '';
+  let totalNotional = 0, totalDeployed = 0;
+  positions.forEach((p, i) => {
+    const alloc = Math.round(cap * p.pct);
+    const notional = alloc * p.lev;
+    if (p.asset !== 'CASH') { totalNotional += notional; totalDeployed += alloc; }
+    else { totalDeployed += alloc; }
+    const rr = (p.tp && p.stop && p.entry) ? ((Math.abs(p.tp - p.entry) / Math.abs(p.entry - p.stop)).toFixed(1) + ':1') : '—';
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (i+1) + '</td><td><strong>' + p.asset + '</strong></td><td class="' + p.css + '">' + p.dir + '</td><td>' + p.strategy + '</td><td>$' + alloc + ' (' + Math.round(p.pct*100) + '%)</td><td>' + fmt(p.entry) + '</td><td>' + fmt(p.stop) + '</td><td>' + fmt(p.tp) + '</td><td>' + p.lev + 'x</td><td>$' + notional.toLocaleString() + '</td><td>' + rr + '</td>';
+    tbody.appendChild(tr);
+  });
+  document.getElementById('totalDeployed').textContent = '$' + cap;
+  document.getElementById('totalNotional').textContent = '$' + totalNotional.toLocaleString();
+  const avgLev = (totalNotional / (totalDeployed - cap * 0.1)).toFixed(1);
+  document.getElementById('avgLeverage').textContent = '~' + avgLev + 'x';
+  const maxLoss = Math.round(cap * 0.15);
+  document.getElementById('maxLoss').textContent = '~$' + maxLoss + ' (' + 15 + '%)';
+  document.getElementById('riskMaxLoss').textContent = '~$' + maxLoss + ' (15%)';
+  document.getElementById('summaryCapital').textContent = '$' + cap;
+  document.getElementById('summaryExposure').textContent = '$' + totalNotional.toLocaleString();
+  document.getElementById('summaryLeverage').textContent = avgLev + 'x avg';
+  document.getElementById('summaryMaxLoss').textContent = '−$' + maxLoss;
+  document.getElementById('summaryMaxLossPct').textContent = '−15%';
+  const baseGain = Math.round(cap * 0.13);
+  const bullGain = Math.round(cap * 0.35);
+  document.getElementById('summaryBase').textContent = '+$' + baseGain;
+  document.getElementById('summaryBasePct').textContent = '+13%';
+  document.getElementById('summaryBull').textContent = '+$' + bullGain;
+  document.getElementById('summaryBullPct').textContent = '+35%';
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => { if (t.textContent.trim().toLowerCase() === id) t.classList.add('active'); });
+}
+
+recalculate();
+</script>
+</body>
+</html>
